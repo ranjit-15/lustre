@@ -443,4 +443,144 @@ export const WELLNESS_ARTICLES: WellnessArticle[] = [
       },
     ],
   },
+  {
+    slug: "digital-boundaries-in-dating",
+    title: "Digital boundaries matter before you share a password",
+    excerpt:
+      "Location sharing, read receipts, and phone access can feel casual until they feel expected. Talk about what is optional.",
+    category: "Dating & Digital Life",
+    image: ARTICLE_IMAGES.walkingTogether,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "Privacy is compatible with closeness. Access to your accounts or location is not proof of trust.",
+    sections: [
+      {
+        heading: "Be specific about what you are agreeing to",
+        paragraphs: [
+          "“Let’s be open with each other” can mean very different things. One person may mean sharing plans; another may mean reading private messages or keeping location sharing on all day. Name the setting or behavior you are actually discussing.",
+          "You can agree to one thing without agreeing to everything. Sharing a location for a ride home does not have to mean sharing it indefinitely. A phone passcode, private messages, and personal accounts can remain private in a close relationship.",
+        ],
+      },
+      {
+        heading: "Make the answer genuinely optional",
+        paragraphs: [
+          "Try asking, “Would you be comfortable sharing your location while we’re on the way home? It’s fine if you’d rather not.” The second sentence only helps if you mean it; repeated requests after a no can turn a choice into pressure.",
+          "It is also okay to change your mind about a setting you previously enabled. Explain what you want to change if that feels safe, but you do not need to hand over a password or keep a feature on to prove affection.",
+        ],
+      },
+      {
+        heading: "If monitoring does not feel consensual",
+        paragraphs: [
+          "Repeated demands to inspect your phone, hidden location tracking, or threats about turning sharing off are worth taking seriously. If you are worried that changing a setting could alert someone, consider using a safer device and speaking with a trusted person or support service before making changes.",
+        ],
+      },
+    ],
+    references: [
+      {
+        title: "Location Tracking",
+        publisher: "Safety Net Project, National Network to End Domestic Violence",
+        url: "https://www.techsafety.org/location-tracking",
+      },
+    ],
+  },
+  {
+    slug: "talking-about-exclusivity",
+    title: "Ask what “exclusive” means before you assume",
+    excerpt:
+      "People can use the same relationship label and mean different things. A direct, low-pressure conversation is clearer than guessing.",
+    category: "Dating & Digital Life",
+    image: ARTICLE_IMAGES.openLandscape,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "A label is useful only when both people understand the agreement behind it—and freely want that agreement.",
+    sections: [
+      {
+        heading: "Separate the label from the agreement",
+        paragraphs: [
+          "For one person, “exclusive” may mean not dating anyone else. For another, it may refer to sexual partners, public introductions, or a longer-term commitment. Do not rely on hints or assume you both read the same meaning into the word.",
+          "Choose a calm moment and say what you are hoping for, without presenting it as a decision already made. “I’d like to talk about whether we’re seeing other people. How are you thinking about it?” leaves room for an honest answer.",
+        ],
+      },
+      {
+        heading: "Ask the practical questions",
+        paragraphs: [
+          "You might ask: “What would change for each of us?” “Are there boundaries we should spell out?” “When should we check in again?” The details matter more than getting the label right on the first try.",
+          "If sexual-health decisions are part of the agreement, discuss testing and protection separately and get personal medical guidance from a qualified provider. A relationship label does not answer health questions by itself.",
+        ],
+      },
+      {
+        heading: "Let a mismatch be information",
+        paragraphs: [
+          "One person may want exclusivity and the other may not. That can hurt, but pressure is not a good way to create a mutual agreement. Take time to decide what works for you; either person can choose not to continue if your needs are incompatible.",
+          "You do not have to give an immediate answer. “I want to think about that and come back to it tomorrow” is a clear next step when you need one.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "when-desire-changes",
+    title: "When desire changes, start with curiosity—not a scorecard",
+    excerpt:
+      "A change in interest can bring up worry for both partners. Slowing down the blame makes room for a more useful conversation.",
+    category: "Communication",
+    image: ARTICLE_IMAGES.quietMoment,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "You can talk about a change without treating anyone as broken, at fault, or automatically responsible for fixing it.",
+    sections: [
+      {
+        heading: "Describe what you notice without assigning a cause",
+        paragraphs: [
+          "A difference in desire does not, by itself, explain what someone feels about the relationship. Instead of guessing, try: “I’ve noticed we’ve wanted different things lately. How has that felt for you?”",
+          "Interest can shift with circumstances, and the people involved may not have the same explanation. Listen before settling on a story about rejection, attraction, or blame. You are allowed to say what you miss while staying curious about the other person’s experience.",
+        ],
+      },
+      {
+        heading: "Talk about closeness without making it an obligation",
+        paragraphs: [
+          "Ask what kinds of connection feel welcome right now. The answer might be conversation, affection, time together, space, or something else. A compromise should not require anyone to agree to touch or intimacy they do not want.",
+          "Avoid turning frequency into a grade or promising that one person will meet a quota. If you decide to try a change, make it specific and check whether it feels good for both of you.",
+        ],
+      },
+      {
+        heading: "Get support when the change worries you",
+        paragraphs: [
+          "If a change is distressing, persistent, or comes with other health concerns, a qualified healthcare professional can help explore possible factors. A couples counselor or another qualified professional may help with communication if both people want that support. This guide cannot diagnose the cause.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ending-a-relationship",
+    title: "Ending a relationship with clarity and care",
+    excerpt:
+      "A respectful ending can be honest without becoming a debate. Practical boundaries and safety matter after the conversation, too.",
+    category: "Conflict & Repair",
+    image: ARTICLE_IMAGES.openLandscape,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "You can be kind and still be clear that the relationship is ending; you do not owe someone an argument that changes your decision.",
+    sections: [
+      {
+        heading: "Choose a way to talk that feels safe",
+        paragraphs: [
+          "If you feel safe doing so, be direct and private: “I’ve decided to end the relationship. I know this is painful, but my decision is final.” Avoid offering reasons you do not mean just to soften the moment; they can create false hope.",
+          "A face-to-face conversation is not a requirement when you are worried about intimidation, retaliation, or your safety. Choose a method and setting that lets you leave or ask for help if needed.",
+        ],
+      },
+      {
+        heading: "Keep the practical part manageable",
+        paragraphs: [
+          "Shared belongings, bills, pets, or housing can make the next steps complicated. Write down what needs sorting and handle one practical decision at a time. If talking in person is difficult, a brief written plan or a trusted third person may help.",
+          "Decide what kind of contact you want afterward. You can ask for space, mute or unfollow accounts, and limit messages to practical matters. You do not have to provide ongoing emotional support as proof that you care.",
+        ],
+      },
+      {
+        heading: "If you are afraid of the reaction",
+        paragraphs: [
+          "Tell someone you trust what is happening and consider making a plan with a local domestic-violence support service before ending things. If you think a device or account is being monitored, use a safer way to seek help. Contact local emergency services if you are in immediate danger.",
+        ],
+      },
+    ],
+  },
 ];
