@@ -17,6 +17,7 @@ Enable **Web Analytics** in the Vercel project dashboard to start receiving anal
 
 - The site publishes adults-only educational guides about communication, consent, relationships, and sexual wellbeing.
 - The site is intended for adults aged 18 and over but does not currently provide age verification.
-- Ad areas are placeholders only; no advertising network scripts or publisher IDs are configured. The recommended third format alongside Popunder and Social Bar is Native Banner.
-- Before enabling ads, review the ad provider's current policies, applicable age/access requirements, privacy disclosures, consent requirements, and placement behavior.
+- Adsterra Popunder, Social Bar, and Native Banner scripts are configured in `src/app/layout.tsx` and `src/components/AdPlaceholder.tsx`.
+- Confirm the publisher account permits the site's content and selected ad categories, and review applicable age/access rules.
+- The site has no consent-management interface. Where required by law or ad-provider terms, configure ads to wait for valid consent before loading.
 - Sitemap and robots.txt are generated during the Next.js build.

@@ -3,8 +3,10 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { NativeBannerAd } from "@/components/AdPlaceholder";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -63,7 +65,22 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col font-sans antialiased selection:bg-[#9c4f60] selection:text-white">
         <Navbar />
         <main className="flex-1">{children}</main>
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <NativeBannerAd />
+        </div>
         <Footer />
+        <Script
+          id="lustre-popunder"
+          src="https://sufae.com/1/4a0f80d7460484d671d4f6fea88cebc5"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="lustre-social-bar"
+          src="https://carwheelcn.com/14/3887f7508c48823ceae16c23eeb1755e"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
         <Analytics />
       </body>
     </html>

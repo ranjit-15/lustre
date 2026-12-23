@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, HeartHandshake, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { WellnessLibrary } from "@/components/WellnessLibrary";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { WELLNESS_ARTICLES } from "@/lib/wellness-content";
@@ -64,10 +63,6 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="py-8 sm:py-10">
-          <AdPlaceholder placement="home-top" />
-        </div>
-
         {featured && (
           <section className="grid overflow-hidden rounded-[2rem] border border-[#eadfd9] bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 md:grid-cols-[0.9fr_1.1fr]">
             <div className="feature-art">

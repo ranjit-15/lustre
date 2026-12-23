@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, Clock3, Heart } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { WELLNESS_ARTICLES } from "@/lib/wellness-content";
 
@@ -68,8 +67,6 @@ export default async function GuidePage({ params }: GuidePageProps) {
           </div>
         </header>
 
-        <AdPlaceholder placement={`guide-${article.slug}-top`} className="mb-10" />
-
         <article className="mx-auto max-w-2xl">
           <div className="mb-10 flex gap-3 rounded-2xl border border-[#eadfd9] bg-[#f7f1ee] p-5 dark:border-slate-800 dark:bg-slate-900">
             <Heart className="mt-0.5 h-5 w-5 shrink-0 text-[#9c4f60]" />
@@ -105,13 +102,6 @@ export default async function GuidePage({ params }: GuidePageProps) {
             personal circumstances, speak with a qualified professional.
           </div>
         </article>
-
-        <div className="my-12">
-          <AdPlaceholder
-            placement={`guide-${article.slug}-bottom`}
-            size="rectangle"
-          />
-        </div>
 
         <section className="mx-auto max-w-2xl rounded-[1.5rem] bg-[#302526] p-6 text-white sm:p-8">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e9b9b9]">

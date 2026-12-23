@@ -3,7 +3,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `How ${SITE_CONFIG.name} handles site preferences, analytics, and advertising placeholders.`,
+  description: `How ${SITE_CONFIG.name} handles site preferences, analytics, and third-party advertising.`,
   alternates: { canonical: "/privacy-policy/" },
 };
 
@@ -41,12 +41,15 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="policy-heading">Advertising</h2>
         <p>
-          The visible advertising areas on this version are placeholders and do
-          not themselves load advertising scripts. If an advertising partner is
-          added, its scripts may use cookies or similar technologies and may
-          collect information under that partner&apos;s policy. This policy,
-          consent controls, and disclosures should be updated to identify the
-          actual provider and applicable choices before those ads are enabled.
+          This site loads third-party advertising scripts for Popunder, Social
+          Bar, and Native Banner placements from sufae.com and carwheelcn.com.
+          Those scripts may collect technical information such as IP address,
+          browser or device details, page URL, and advertising interactions, and
+          may use cookies or similar technologies according to the providers&apos;
+          own policies. We do not control their data practices. This site does
+          not currently provide an advertising consent-management interface.
+          Where consent is required, the ads must be configured to wait for
+          consent before loading.
         </p>
 
         <h2 className="policy-heading">Age affirmation</h2>
