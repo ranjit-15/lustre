@@ -18,9 +18,9 @@ export default function PrivacyPolicyPage() {
         <p className="mt-3 text-xs text-muted">Last updated: December 2026</p>
         <p className="mt-6">
           This policy describes how {SITE_CONFIG.name} handles information when
-          you visit this website. It should be reviewed and updated to reflect
-          the actual hosting, analytics, and advertising services used before
-          launch.
+          you visit this website. Hosting, analytics, and advertising services
+          may change; this policy should be revisited when the services or their
+          data practices change.
         </p>
 
         <h2 className="policy-heading">Information you provide</h2>

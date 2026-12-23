@@ -1,187 +1,445 @@
+import { WELLNESS_TOPICS } from "./site-config";
+
+export type WellnessTopic = (typeof WELLNESS_TOPICS)[number];
+
+export interface ArticleImage {
+  src: string;
+  alt: string;
+  photographer: string;
+  sourceUrl: string;
+}
+
+const ARTICLE_IMAGES = {
+  conversation: {
+    src: "/images/conversation.jpg",
+    alt: "Two women sit together at an outdoor cafe in conversation.",
+    photographer: "Josh Keys",
+    sourceUrl:
+      "https://unsplash.com/photos/two-women-sitting-outside-a-cafe-Gv_9JxWo77g",
+  },
+  journal: {
+    src: "/images/journal.jpg",
+    alt: "A person writes in a notebook beside candlelight.",
+    photographer: "Lara John",
+    sourceUrl:
+      "https://unsplash.com/photos/a-person-writing-on-a-piece-of-paper-next-to-a-lit-candle-z6dcvP5v6gU",
+  },
+  quietMoment: {
+    src: "/images/quiet-moment.jpg",
+    alt: "A woman sits on a bed near a softly lit window.",
+    photographer: "Chu CHU",
+    sourceUrl:
+      "https://unsplash.com/photos/woman-sitting-on-a-bed-in-natural-light-Z__H07z19Ns",
+  },
+  walkingTogether: {
+    src: "/images/walking-together.jpg",
+    alt: "Two people walk hand in hand along a green park path.",
+    photographer: "yx z",
+    sourceUrl:
+      "https://unsplash.com/photos/two-people-holding-hands-walking-in-a-park-hak00my0r0Y",
+  },
+  openLandscape: {
+    src: "/images/open-landscape.jpg",
+    alt: "Two people walk side by side across a quiet open landscape.",
+    photographer: "Onur Can Elma",
+    sourceUrl:
+      "https://unsplash.com/photos/two-people-walking-on-a-vast-empty-white-landscape-MnSGT0mkpRY",
+  },
+} satisfies Record<string, ArticleImage>;
+
 export interface WellnessArticle {
   slug: string;
   title: string;
   excerpt: string;
-  category: (typeof import("./site-config").WELLNESS_TOPICS)[number];
-  readTime: string;
+  category: WellnessTopic;
+  image: ArticleImage;
+  publishedAt: string;
   featured?: boolean;
+  keyTakeaway: string;
   sections: { heading: string; paragraphs: string[] }[];
+  references?: { title: string; publisher: string; url: string }[];
+}
+
+export function getWordCount(article: WellnessArticle): number {
+  const text = [
+    article.title,
+    article.excerpt,
+    article.keyTakeaway,
+    ...article.sections.flatMap((section) => [
+      section.heading,
+      ...section.paragraphs,
+    ]),
+  ].join(" ");
+
+  return text.trim().split(/\s+/u).length;
+}
+
+export function getReadTime(article: WellnessArticle): string {
+  return `${Math.max(1, Math.ceil(getWordCount(article) / 200))} min read`;
 }
 
 export const WELLNESS_ARTICLES: WellnessArticle[] = [
   {
     slug: "talking-about-boundaries",
-    title: "A kinder way to talk about boundaries",
+    title: "Boundaries: the conversation before the conversation",
     excerpt:
-      "Practical ways to share what feels comfortable, listen without defensiveness, and make room for a genuine yes or no.",
+      "A boundary is easier to respect when people can name it without having to defend it. Here are a few ways to start.",
     category: "Consent & Boundaries",
-    readTime: "5 min read",
+    image: ARTICLE_IMAGES.conversation,
+    publishedAt: "2026-12-23",
     featured: true,
+    keyTakeaway:
+      "You can be clear about a limit and still be kind. The limit does not need a long explanation to count.",
     sections: [
       {
-        heading: "Start the conversation outside the moment",
+        heading: "Talk when there is room to listen",
         paragraphs: [
-          "It can be easier to talk about boundaries when nobody is under pressure to make an immediate decision. Choose a calm, private time and say what you want to discuss before getting into details.",
-          "Use clear, everyday language. You might begin with what helps you feel at ease, what you are unsure about, or what you would like to avoid. You do not need to justify a boundary for it to matter.",
+          "A boundary conversation often goes better outside the moment when someone is hoping for an immediate answer. You might say, “There’s something I’d like to talk through. Is now a good time, or should we pick another?”",
+          "Start with the part you know. “I’m comfortable with this, but not that,” is more useful than hinting and hoping the other person guesses. If you are still figuring it out, say so. Uncertainty is a real answer, not an invitation to persuade you.",
         ],
       },
       {
-        heading: "Make listening part of consent",
+        heading: "Listen without negotiating the answer",
         paragraphs: [
-          "A useful conversation goes both ways. Ask open questions, listen to the answer, and check that you have understood. A pause, a change of mind, or a no should be met without pressure or punishment.",
-          "Consent is ongoing and specific. Agreeing to one thing does not automatically mean agreeing to something else, and anyone can change their mind. If an answer is unclear, stop and ask rather than guessing.",
+          "When someone tells you a limit, the first response matters. Try “Thanks for telling me” or “Got it.” Asking what would help them feel safe is different from asking them to prove the boundary is reasonable.",
+          "Consent is specific and can change. A yes to one thing is not a yes to everything, and silence is not a reliable substitute for checking. If you are unsure, pause and ask plainly.",
         ],
       },
       {
-        heading: "Keep checking in",
+        heading: "Make the check-in ordinary",
         paragraphs: [
-          "Comfort can change over time. Short check-ins make it easier for everyone to speak up, whether something feels good, uncertain, or no longer welcome. Respect the answer the first time.",
-          "If a conversation feels difficult or unsafe, it is okay to pause and seek support from someone you trust or a qualified professional. Your safety and autonomy come first.",
+          "A check-in does not need to sound like a formal interview. “Still good?” or “Want to pause?” leaves space for an honest answer. Make it clear that stopping is genuinely okay, then show that you mean it.",
+          "If a conversation feels unsafe, you do not have to finish it alone. Consider reaching out privately to someone you trust or a local support service.",
         ],
+      },
+    ],
+    references: [
+      {
+        title: "Consent 101: Respect, Boundaries, and Building Trust",
+        publisher: "RAINN",
+        url: "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust/",
       },
     ],
   },
   {
     slug: "better-intimacy-conversations",
-    title: "How to have more open conversations about intimacy",
+    title: "Talking about intimacy without turning it into a performance",
     excerpt:
-      "A low-pressure approach to talking about wants, worries, and expectations with someone you trust.",
+      "You do not need a perfect speech. A calm opening, an honest sentence, and a little curiosity can be enough.",
     category: "Communication",
-    readTime: "4 min read",
+    image: ARTICLE_IMAGES.openLandscape,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "The goal is not to win agreement in one sitting; it is to understand each other well enough to choose a next step.",
     sections: [
       {
-        heading: "Pick a moment that feels calm",
+        heading: "Take the pressure off the opening",
         paragraphs: [
-          "Important conversations are easier when there is time to listen and no expectation of an immediate outcome. Let the other person know you would like to talk, and ask when would work for them.",
-          "Try speaking from your own experience instead of making assumptions. “I feel more comfortable when…” can open a conversation more gently than assigning blame or expecting someone to read your mind.",
+          "Try starting outside a heated or intimate moment: “Could we talk about what’s been feeling good lately, and what hasn’t? There’s no rush to solve it tonight.” That last part can help the conversation feel less like a test.",
+          "Talk about your experience instead of guessing at someone else’s. “I’ve been missing more time together” gives the other person something to respond to. “You never make an effort” tends to start a debate about the word never.",
         ],
       },
       {
-        heading: "Be curious, not corrective",
+        heading: "Ask a question you can live with the answer to",
         paragraphs: [
-          "People can have different experiences, preferences, and comfort levels. Ask questions with genuine curiosity, then make space for the answer. You can acknowledge what you heard without needing to agree on every detail.",
-          "There is no requirement to share more than you want. It is okay to say you are not ready to answer, need time to think, or would rather return to the subject later.",
+          "Questions such as “What does closeness look like for you this week?” make room for an answer that differs from yours. If you ask only to steer someone toward the answer you want, they will usually feel it.",
+          "You can listen carefully and still have your own needs. Understanding someone is not the same as promising to agree with them.",
         ],
       },
       {
-        heading: "Make room for follow-up",
+        heading: "Leave a door open",
         paragraphs: [
-          "One conversation may not settle everything. Agree on a simple way to check in again and revisit anything that remains uncertain. A respectful conversation is an ongoing practice, not a test anyone has to pass.",
+          "Some topics take more than one conversation. If either of you gets overwhelmed, agree on a time to return to it rather than forcing a conclusion. A useful next step might be small: one change to try, a question to think about, or getting support together.",
         ],
       },
     ],
   },
   {
     slug: "sexual-health-conversations",
-    title: "Talking about sexual health without the awkwardness",
+    title: "Sexual health: the questions worth asking out loud",
     excerpt:
-      "Questions to help make conversations about testing, protection, and care more straightforward.",
+      "Talking about testing, protection, and care can feel awkward. A few direct questions are kinder than leaving everything to guesswork.",
     category: "Sexual Health",
-    readTime: "5 min read",
+    image: ARTICLE_IMAGES.journal,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "You can ask for the information you need without accusing anyone or sharing more personal history than you want to.",
     sections: [
       {
-        heading: "Treat health as a shared conversation",
+        heading: "Keep it practical",
         paragraphs: [
-          "Discussing sexual health can feel personal, but it is a normal part of caring for yourself and the people you are close to. Choose a private, unhurried moment and use direct, respectful language.",
-          "You can talk about when you last sought testing, what protection you prefer, and what questions you still have. Share only information you are comfortable sharing, and give the other person the same respect.",
+          "Pick a private, unhurried moment. You could say, “Before we decide anything, can we talk about testing and what protection we’re comfortable with?” It makes the subject shared instead of turning it into an interrogation.",
+          "Ask what you actually need to know for your decision. People can share when they last tested, what questions they have, or what they would like to do next. Neither person needs to disclose unrelated details to deserve respect.",
         ],
       },
       {
-        heading: "Use reliable, individual advice",
+        heading: "Get personal health advice from a professional",
         paragraphs: [
-          "Online information cannot account for your personal health history or circumstances. For questions about symptoms, testing, contraception, or treatment, speak with a licensed healthcare professional or a local sexual-health clinic.",
-          "If you are unsure what services are available, a healthcare provider can explain confidential options in your area. Privacy rules vary by location, so ask the provider what applies where you live.",
+          "A general article cannot tell you which tests or timing are right for you. That can depend on individual circumstances. A qualified healthcare professional or sexual-health clinic can explain options, privacy, cost, and next steps.",
+          "If you are worried about how a conversation will go, write down the questions beforehand. You are allowed to pause, ask for clarification, or decide you need more time.",
         ],
       },
       {
-        heading: "Keep the tone non-judgmental",
+        heading: "Keep the tone free of blame",
         paragraphs: [
-          "A health conversation works best when it is about shared care, not blame. Listen to each other, avoid assumptions, and take a pause if anyone feels overwhelmed. You are allowed to set limits and make choices that feel right for you.",
+          "Health conversations work best when both people can answer honestly without being shamed. If you learn something unexpected, take a breath and focus on getting accurate advice. A provider can help with questions about symptoms, testing, prevention, or treatment.",
         ],
+      },
+    ],
+    references: [
+      {
+        title: "Sexually Transmitted Infections: General Resources",
+        publisher: "U.S. Centers for Disease Control and Prevention",
+        url: "https://www.cdc.gov/sti-awareness/resources/index.html",
       },
     ],
   },
   {
     slug: "healthy-relationship-check-in",
-    title: "A simple relationship check-in that makes space for both of you",
+    title: "A check-in that doesn’t feel like a staff meeting",
     excerpt:
-      "Small, regular conversations can help partners understand what is working and what needs attention.",
+      "A small, regular conversation can help you notice what is working before a minor irritation becomes the only thing you talk about.",
     category: "Relationships",
-    readTime: "4 min read",
+    image: ARTICLE_IMAGES.conversation,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "Keep it short, take turns, and finish with one concrete thing you want to keep doing or try differently.",
     sections: [
       {
-        heading: "Make it mutual and low-pressure",
+        heading: "Pick a rhythm that suits you",
         paragraphs: [
-          "A check-in is not a performance review. Set aside a little time, take turns, and make it clear that both people can be honest without being mocked or dismissed.",
-          "Start with what you appreciate, then talk about one thing you would like to improve. Be specific about your own feelings and needs, and avoid turning a single concern into a judgment about someone's character.",
+          "Some people like a weekly walk; others would rather bring things up as they happen. There is no gold-star schedule. The useful part is making room for both people to speak before one person is already at breaking point.",
+          "Try three questions: What felt good between us this week? Is there anything small we should clear up? What would make next week easier?",
         ],
       },
       {
-        heading: "Listen for understanding",
+        heading: "Listen for the request underneath the complaint",
         paragraphs: [
-          "Try reflecting back what you heard before replying. This does not mean you have to agree; it shows that you are trying to understand the other person's perspective rather than preparing a rebuttal.",
-          "Ask what kind of support would be helpful. Sometimes the answer is a change, sometimes it is simply being heard, and sometimes it is taking a break and coming back to the conversation later.",
+          "“You’re always on your phone” might mean “I miss having your attention.” Ask what the person is hoping for, then say back what you heard before defending yourself. If you got it wrong, they can correct you.",
+          "A check-in is not a contract to fix everything on the spot. You can say, “I need a bit of time to think about that. Can we come back to it tomorrow?” and then follow through.",
         ],
       },
       {
-        heading: "Notice safety and respect",
+        heading: "Notice whether honesty feels safe",
         paragraphs: [
-          "Healthy communication includes respect for privacy, boundaries, and independent choices. If you feel afraid, controlled, or unsafe in a relationship, consider speaking privately with someone you trust or a local support service.",
+          "A conversation only helps if both people can disagree without intimidation, threats, or punishment. If you feel afraid or controlled, prioritize your safety and speak privately with someone you trust or a local support service.",
         ],
       },
     ],
   },
   {
     slug: "body-confidence-and-wellbeing",
-    title: "Building a more compassionate relationship with your body",
+    title: "Body confidence isn’t another item on your to-do list",
     excerpt:
-      "A gentle reminder that body confidence is personal, changeable, and not a requirement for self-respect.",
+      "You do not have to love every part of your body to treat yourself with care and expect other people to do the same.",
     category: "Body & Wellbeing",
-    readTime: "4 min read",
+    image: ARTICLE_IMAGES.quietMoment,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "Respect does not have to wait until you feel confident. You are allowed to care for yourself on an ordinary, complicated day.",
     sections: [
       {
-        heading: "Make space for how you feel today",
+        heading: "Make room for a neutral day",
         paragraphs: [
-          "There is no single correct way to feel about your body. Confidence can shift with mood, health, life changes, and the messages around you. You do not have to love every part of yourself to deserve care and respect.",
-          "Notice which environments or comparisons leave you feeling worse, and give yourself permission to step back. Curating what you see online can be one small way to make room for a kinder inner voice.",
+          "Some days you may feel comfortable in your body; other days you may not want to think about it at all. You do not have to turn every difficult feeling into a makeover project or a lesson in self-love.",
+          "Try a smaller question: What would help me feel a little more comfortable right now? Maybe it is changing clothes, taking a break from comparison-heavy feeds, or asking someone not to comment on your appearance.",
         ],
       },
       {
-        heading: "Focus on care, not punishment",
+        heading: "Choose care over punishment",
         paragraphs: [
-          "Try choosing habits because they help you feel supported, rested, or comfortable rather than because you believe you need to earn acceptance. Small acts of care count, and they can look different from one person to another.",
-          "If concerns about your body are causing ongoing distress or affecting daily life, a qualified mental-health professional or healthcare provider can offer support without judgment.",
+          "Rest, food, movement, clothing, and touch are not rewards you need to earn. Notice whether a choice leaves you feeling supported or more ashamed. That is information you can use without judging yourself for having a hard day.",
+          "If body concerns are taking up a lot of your life or causing ongoing distress, a qualified mental-health professional or healthcare provider can help you sort through them.",
         ],
       },
       {
-        heading: "Set your own pace",
+        heading: "Keep your boundaries yours",
         paragraphs: [
-          "You decide what you share, what feels comfortable, and what changes—if any—you want to make. Other people's expectations do not define your worth or set the timetable for your wellbeing.",
+          "You decide what you share, what kind of touch feels welcome, and what comments you do not want. Confidence can grow at its own pace; respect should not be conditional on it.",
         ],
       },
     ],
   },
   {
     slug: "asking-for-professional-support",
-    title: "When and how to ask a professional for support",
+    title: "Nervous about an appointment? Start with the question you have",
     excerpt:
-      "A practical starting point for finding confidential, qualified help with personal or sexual-health questions.",
+      "You don’t need polished language or a diagnosis before asking a qualified professional for help.",
     category: "Sexual Health",
-    readTime: "3 min read",
+    image: ARTICLE_IMAGES.journal,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "Write down what you noticed, what you are worried about, and what you want to understand. That is a perfectly good starting point.",
     sections: [
       {
-        heading: "You do not need to have the perfect question",
+        heading: "You can say you are nervous",
         paragraphs: [
-          "You can contact a healthcare professional even if you are not sure what is going on. Describe what you have noticed, what concerns you, and what you would like help understanding. It is okay to bring notes or ask someone you trust to support you.",
-          "Ask about confidentiality before sharing details if you are unsure what can be kept private. The rules can depend on where you live and your circumstances.",
+          "A first sentence can be as simple as, “I’m not sure how to explain this, but I have a question about my sexual health.” You can bring notes, ask for plain language, or ask the provider to slow down.",
+          "Before sharing sensitive details, ask what is confidential and when information might need to be shared. Privacy rules vary by location and situation, so it is reasonable to ask.",
         ],
       },
       {
-        heading: "Look for qualified, respectful care",
+        heading: "Ask about the parts that matter to you",
         paragraphs: [
-          "A licensed healthcare provider or recognized local clinic can discuss individual options and explain benefits, risks, and next steps. You can ask about their qualifications, costs, accessibility, and privacy practices.",
-          "If a provider dismisses your concerns, you may ask for clarification or seek another qualified opinion where available. For urgent or severe symptoms, contact local urgent medical services.",
+          "You can ask what an exam or test involves, what alternatives exist, what it may cost, and when you can expect results. It is also okay to ask for a pause or to decline a procedure you do not understand.",
+          "A qualified provider can help with advice specific to your health. If you feel dismissed, ask for clarification or look for another qualified opinion where that is available. For urgent or severe symptoms, use local urgent-care services.",
         ],
+      },
+      {
+        heading: "Find a starting point",
+        paragraphs: [
+          "If you do not know where to go, the CDC maintains general STI-awareness resources that can help you find information and prepare for a conversation. Availability and services differ by region, so check local clinics for current details.",
+        ],
+      },
+    ],
+    references: [
+      {
+        title: "Sexually Transmitted Infections: General Resources",
+        publisher: "U.S. Centers for Disease Control and Prevention",
+        url: "https://www.cdc.gov/sti-awareness/resources/index.html",
+      },
+    ],
+  },
+  {
+    slug: "dating-first-meetup",
+    title: "Before you meet someone new, make a plan that feels like yours",
+    excerpt:
+      "A first meetup can be exciting and a little uncertain. Decide what would help you feel comfortable before you head out.",
+    category: "Dating & Digital Life",
+    image: ARTICLE_IMAGES.walkingTogether,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "Your plan is for your comfort, not a test of whether the other person is trustworthy. You can change it or leave whenever you want.",
+    sections: [
+      {
+        heading: "Choose the details you can control",
+        paragraphs: [
+          "Pick a place and time that work for you, and decide how you will get there and home. If it helps, tell a friend where you are going and when you expect to check in. You do not owe someone a private address or a longer date than you want.",
+          "Keep the first plan simple enough that either person can wrap it up without a big scene. A coffee, a walk in a busy area, or another short public activity gives you a natural endpoint.",
+        ],
+      },
+      {
+        heading: "Notice how your no is received",
+        paragraphs: [
+          "You might set a small boundary early: “I’d rather meet there than get picked up,” or “I’m keeping this to an hour today.” A respectful response tells you something useful. Pressure, mockery, or repeated attempts to change your mind are also information.",
+          "You do not have to decide whether someone is a good person before deciding whether you want a second date. “I don’t think we’re a match” is enough.",
+        ],
+      },
+      {
+        heading: "If something feels off, leave",
+        paragraphs: [
+          "You are allowed to change your plan, ask staff or a friend for help, or leave without delivering a perfect explanation. If you feel in immediate danger, contact local emergency services.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "different-needs-for-closeness",
+    title: "When two people want different amounts of closeness",
+    excerpt:
+      "One person wants more time together; the other needs breathing room. That difference deserves a conversation, not a verdict.",
+    category: "Relationships",
+    image: ARTICLE_IMAGES.openLandscape,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "Try to describe the need underneath the request. “I want a little time to myself” is not automatically “I care less.”",
+    sections: [
+      {
+        heading: "Translate the argument into needs",
+        paragraphs: [
+          "“You’re clingy” and “You never want to see me” turn a difference into a character flaw. Try naming the practical need instead: “I feel connected when we plan a night together,” or “I need some unstructured time after work before I can be present.”",
+          "You may not land on the same ideal amount of time. The point is to understand what each person is asking for, then see whether there is an arrangement both can genuinely live with.",
+        ],
+      },
+      {
+        heading: "Make a specific experiment",
+        paragraphs: [
+          "Instead of promising to “do better,” try a plan you can review: one evening together that is protected from chores, plus an evening each to yourselves. It is an experiment, not a rule that either person must accept forever.",
+          "Say what the plan does and does not mean. Time apart is not a punishment; time together is not proof of ownership. Both people still get privacy, friendships, and the freedom to change their mind.",
+        ],
+      },
+      {
+        heading: "Check for pressure, not just compromise",
+        paragraphs: [
+          "A compromise should not require one person to ignore a boundary or feel afraid of the consequences of saying no. If every request becomes a threat, a guilt trip, or surveillance, consider speaking privately with someone you trust or a professional.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "apology-and-repair",
+    title: "A useful apology does more than say “sorry”",
+    excerpt:
+      "Repair starts with naming what happened, hearing its impact, and changing the pattern—not demanding instant forgiveness.",
+    category: "Conflict & Repair",
+    image: ARTICLE_IMAGES.conversation,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "An apology is an offer to take responsibility. The other person gets to decide what they need next.",
+    sections: [
+      {
+        heading: "Name the action without the escape hatch",
+        paragraphs: [
+          "“I’m sorry you felt hurt” puts the focus on the other person’s reaction. If you can, be more direct: “I interrupted you and made a joke after you asked me to stop. That wasn’t okay.”",
+          "You do not need to agree with every interpretation to acknowledge the part you did. If you are confused about the impact, ask and listen before explaining your intention.",
+        ],
+      },
+      {
+        heading: "Ask what repair would look like",
+        paragraphs: [
+          "Sometimes repair means replacing something, correcting the record, giving someone space, or changing how a recurring situation is handled. Ask what would help, then be honest about what you can do.",
+          "Forgiveness cannot be scheduled. Avoid adding “but can we move on now?” to an apology. The person who was hurt may need time, or they may decide not to continue the relationship.",
+        ],
+      },
+      {
+        heading: "Let the next choice be visible",
+        paragraphs: [
+          "Trust is rebuilt through what happens next. If you apologized for sharing private information, stop sharing it. If you agreed to pause an argument when either of you asks, honor the pause. A changed pattern matters more than a beautifully worded speech.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "sexual-health-appointment-questions",
+    title: "Five questions to take to a sexual-health appointment",
+    excerpt:
+      "Bring the questions you have, not the questions you think you’re supposed to ask. These prompts can help you get started.",
+    category: "Sexual Health",
+    image: ARTICLE_IMAGES.journal,
+    publishedAt: "2026-12-23",
+    keyTakeaway:
+      "You can ask the provider to explain options, privacy, cost, and next steps in plain language before you decide.",
+    sections: [
+      {
+        heading: "Start with what you need to know",
+        paragraphs: [
+          "Try writing down the concern that brought you in and what you hope to leave understanding. If you feel awkward, you can hand over the note or say, “I wrote this down because I’m nervous about forgetting.”",
+          "These questions are a starting point. Your clinician can advise which ones fit your circumstances and answer questions specific to your health.",
+        ],
+      },
+      {
+        heading: "Questions you can bring",
+        paragraphs: [
+          "“What tests or checks make sense for me, and why?”",
+          "“What does each test involve, and when should I expect results?”",
+          "“What will this cost, and are there lower-cost options nearby?”",
+          "“What information is confidential, and are there exceptions I should know about?”",
+          "“If I choose to wait, what should I watch for and when should I seek care?”",
+        ],
+      },
+      {
+        heading: "You are allowed to ask for a pause",
+        paragraphs: [
+          "Before agreeing to an exam or test, ask what will happen and why it is recommended. You can request that the provider explain each step, pause, or stop. If you do not understand an answer, ask for it in another way.",
+          "For general information and links to STI resources, the CDC’s resource page is a useful starting point. It is not a substitute for advice tailored to you by a healthcare professional.",
+        ],
+      },
+    ],
+    references: [
+      {
+        title: "Sexually Transmitted Infections: General Resources",
+        publisher: "U.S. Centers for Disease Control and Prevention",
+        url: "https://www.cdc.gov/sti-awareness/resources/index.html",
       },
     ],
   },

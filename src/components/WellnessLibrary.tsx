@@ -1,36 +1,40 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
-import { WELLNESS_ARTICLES } from "@/lib/wellness-content";
+import Link from "next/link";
+import { EditorialPhoto } from "@/components/EditorialPhoto";
+import {
+  getReadTime,
+  WELLNESS_ARTICLES,
+  type WellnessTopic,
+} from "@/lib/wellness-content";
 import { WELLNESS_TOPICS } from "@/lib/site-config";
 
 export function WellnessLibrary() {
-  const [topic, setTopic] = useState<string>("All");
+  const [topic, setTopic] = useState<"All" | WellnessTopic>("All");
   const [query, setQuery] = useState("");
 
-  const articles = useMemo(() => {
-    const search = query.trim().toLowerCase();
-    return WELLNESS_ARTICLES.filter((article) => {
-      const matchesTopic = topic === "All" || article.category === topic;
-      const matchesSearch =
-        !search ||
-        `${article.title} ${article.excerpt} ${article.category}`
-          .toLowerCase()
-          .includes(search);
-      return matchesTopic && matchesSearch;
-    });
-  }, [query, topic]);
+  const search = query.trim().toLowerCase();
+  const articles = WELLNESS_ARTICLES.filter((article) => {
+    const matchesTopic = topic === "All" || article.category === topic;
+    const matchesSearch =
+      !search ||
+      `${article.title} ${article.excerpt} ${article.category}`
+        .toLowerCase()
+        .includes(search);
+    return matchesTopic && matchesSearch;
+  });
 
   return (
     <section id="guides" className="scroll-mt-24 py-16 sm:py-20">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="eyebrow">The Lustre journal</p>
-          <h2 className="section-title mt-3">Guidance for real life.</h2>
+          <h2 className="section-title mt-3">For the things worth talking about.</h2>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted sm:text-base">
-            Thoughtful reads on connection, communication, and taking care of
-            yourself—without the judgment or the jargon.
+            No perfect scripts or one-size-fits-all answers. Just grounded
+            starting points, useful questions, and places to learn more.
           </p>
         </div>
         <label className="relative block w-full lg:max-w-sm">
@@ -52,7 +56,7 @@ export function WellnessLibrary() {
         role="group"
         aria-label="Filter guides by topic"
       >
-        {["All", ...WELLNESS_TOPICS].map((item) => (
+        {(["All", ...WELLNESS_TOPICS] as const).map((item) => (
           <button
             key={item}
             type="button"
@@ -72,7 +76,7 @@ export function WellnessLibrary() {
       {articles.length > 0 ? (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((article, index) => (
-            <a
+            <Link
               key={article.slug}
               href={`/guides/${article.slug}/`}
               className={`article-card group ${
@@ -81,24 +85,26 @@ export function WellnessLibrary() {
                   : ""
               }`}
             >
-              <div
-                aria-hidden="true"
-                className={`article-art art-${index % 4} ${
+              <EditorialPhoto
+                image={article.image}
+                sizes={
                   index === 0 && topic === "All" && !query
-                    ? "sm:min-h-[250px]"
+                    ? "(max-width: 640px) 100vw, 40vw"
+                    : "(max-width: 640px) 100vw, 33vw"
+                }
+                linkCredit={false}
+                className={`article-art aspect-[16/9] ${
+                  index === 0 && topic === "All" && !query
+                    ? "sm:aspect-auto sm:min-h-[250px]"
                     : ""
                 }`}
-              >
-                <span className="article-art-mark">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
+              />
               <div className="flex h-full flex-col p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9c4f60]">
                     {article.category}
                   </span>
-                  <span className="text-xs text-muted">{article.readTime}</span>
+                  <span className="text-xs text-muted">{getReadTime(article)}</span>
                 </div>
                 <h3 className="mt-4 text-xl font-semibold leading-snug tracking-tight text-[#302526] transition-colors group-hover:text-[#9c4f60] dark:text-white">
                   {article.title}
@@ -111,7 +117,7 @@ export function WellnessLibrary() {
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       ) : (

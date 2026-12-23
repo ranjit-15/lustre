@@ -93,112 +93,6 @@
   background: radial-gradient(circle, rgb(225 174 158 / 17%), transparent 68%);
 }
 
-.editorial-art {
-  position: relative;
-  display: grid;
-  min-height: 340px;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 48% 52% 43% 57% / 50% 42% 58% 50%;
-  background: linear-gradient(145deg, #efd5cb, #dfb4aa 48%, #c98588);
-  box-shadow: 0 30px 80px rgb(87 47 54 / 13%);
-  transform: rotate(3deg);
-}
-
-.editorial-art-ring {
-  position: absolute;
-  width: 74%;
-  aspect-ratio: 1;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 50%;
-}
-
-.editorial-art-shape {
-  position: absolute;
-  width: 38%;
-  aspect-ratio: 0.78;
-  border-radius: 50% 50% 45% 45%;
-  background: linear-gradient(145deg, rgb(255 250 246 / 55%), rgb(255 250 246 / 8%));
-  filter: blur(0.2px);
-}
-
-.editorial-art-shape-one {
-  left: 18%;
-  top: 16%;
-  transform: rotate(-35deg);
-}
-
-.editorial-art-shape-two {
-  right: 15%;
-  bottom: 12%;
-  background: linear-gradient(145deg, rgb(115 58 74 / 40%), rgb(115 58 74 / 5%));
-  transform: rotate(42deg);
-}
-
-.editorial-art-center {
-  z-index: 1;
-  display: flex;
-  width: 142px;
-  height: 142px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  border: 1px solid rgb(255 255 255 / 45%);
-  border-radius: 50%;
-  background: rgb(255 250 246 / 42%);
-  color: #783e4c;
-  text-align: center;
-  backdrop-filter: blur(10px);
-  transform: rotate(-3deg);
-}
-
-.editorial-art-center span {
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-}
-
-.editorial-art-caption {
-  position: absolute;
-  bottom: 12%;
-  left: 50%;
-  color: rgb(78 47 51 / 72%);
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  transform: translateX(-50%) rotate(-3deg);
-  white-space: nowrap;
-}
-
-.feature-art {
-  position: relative;
-  display: flex;
-  min-height: 260px;
-  align-items: flex-start;
-  justify-content: flex-start;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 68% 32%, rgb(255 255 255 / 30%) 0 12%, transparent 12.5%),
-    radial-gradient(ellipse at 60% 48%, rgb(255 255 255 / 20%) 0 28%, transparent 28.5%),
-    linear-gradient(145deg, #b8757c, #8f4e62 55%, #543442);
-  padding: 1.5rem;
-}
-
-.feature-art-word {
-  position: absolute;
-  bottom: -3.4rem;
-  left: 1.5rem;
-  color: rgb(255 255 255 / 14%);
-  font-size: clamp(7rem, 20vw, 14rem);
-  font-weight: 700;
-  letter-spacing: -0.1em;
-  line-height: 1;
-}
-
 .article-card {
   display: flex;
   min-width: 0;
@@ -226,70 +120,17 @@
 
 .article-art {
   position: relative;
-  display: grid;
   min-height: 150px;
-  place-items: center;
   overflow: hidden;
-  background: linear-gradient(145deg, #eacfc3, #d8a8a2);
+  background: #eacfc3;
 }
 
-.article-art::before,
-.article-art::after {
-  position: absolute;
-  width: 8.5rem;
-  height: 8.5rem;
-  border: 1px solid rgb(255 255 255 / 60%);
-  border-radius: 50%;
-  content: "";
+.article-art img {
+  transition: transform 220ms ease;
 }
 
-.article-art::before {
-  transform: translate(-2rem, -1rem);
-}
-
-.article-art::after {
-  width: 5.75rem;
-  height: 5.75rem;
-  background: rgb(255 250 246 / 24%);
-  transform: translate(2rem, 1rem);
-}
-
-.art-1 {
-  background: linear-gradient(145deg, #d3d8c8, #a5b29d);
-}
-
-.art-2 {
-  background: linear-gradient(145deg, #e7d8c7, #c8a58d);
-}
-
-.art-3 {
-  background: linear-gradient(145deg, #d7cde0, #9f8bac);
-}
-
-.article-art-mark {
-  z-index: 1;
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 70%);
-  border-radius: 50%;
-  background: rgb(255 250 246 / 55%);
-  color: #583f44;
-  font-size: 0.7rem;
-  font-weight: 700;
-  backdrop-filter: blur(8px);
-}
-
-@media (max-width: 640px) {
-  .editorial-art {
-    min-height: 280px;
-  }
-
-  .editorial-art-center {
-    width: 120px;
-    height: 120px;
-  }
+.article-card:hover .article-art img {
+  transform: scale(1.03);
 }
 
 @media (prefers-reduced-motion: reduce) {

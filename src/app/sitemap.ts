@@ -6,7 +6,6 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
-  const now = new Date();
 
   const staticRoutes = [
     "/",
@@ -16,14 +15,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms-of-service/",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: now,
+    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: route === "/" ? 1.0 : 0.5,
   }));
 
   const guideRoutes = WELLNESS_ARTICLES.map((article) => ({
     url: `${baseUrl}/guides/${article.slug}/`,
-    lastModified: now,
+    lastModified: new Date(`${article.publishedAt}T00:00:00Z`),
     changeFrequency: "monthly" as const,
     priority: article.featured ? 0.9 : 0.7,
   }));

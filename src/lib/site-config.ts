@@ -1,10 +1,17 @@
 export const SITE_CONFIG = {
   name: "Lustre",
-  tagline: "Adult wellness, explained with care",
+  tagline: "Good questions. Clearer conversations.",
   description:
-    "An adults-only guide to sexual wellness, communication, consent, and healthier relationships.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://toolsern.vercel.app",
+    "Adults-only guides to relationships, consent, and sexual health, with links to trusted resources.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://lustre-rose.vercel.app",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@toolsern.vercel.app",
+  keywords: [
+    "sexual wellness",
+    "consent and boundaries",
+    "relationship communication",
+    "sexual health resources",
+    "adult wellbeing",
+  ],
 };
 
 export const NAV_LINKS = [
@@ -19,4 +26,6 @@ export const WELLNESS_TOPICS = [
   "Sexual Health",
   "Relationships",
   "Body & Wellbeing",
+  "Dating & Digital Life",
+  "Conflict & Repair",
 ] as const;

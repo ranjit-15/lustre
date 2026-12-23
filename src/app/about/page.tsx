@@ -3,9 +3,9 @@ import { HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About Lustre",
+  title: `About ${SITE_CONFIG.name}`,
   description:
-    "Learn about Lustre, an adults-only publication for thoughtful sexual wellness and relationship education.",
+    `Learn how ${SITE_CONFIG.name} approaches adults-only relationship and sexual-wellness education, including its sources and limitations.`,
   alternates: { canonical: "/about/" },
 };
 
@@ -36,12 +36,13 @@ export default function AboutPage() {
       <header className="max-w-3xl">
         <p className="eyebrow">A note about us</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-[-0.045em] text-[#302526] sm:text-6xl dark:text-white">
-          Adult wellbeing deserves a kinder conversation.
+          Clear information. No perfect-person act.
         </h1>
         <p className="mt-6 text-base leading-7 text-muted sm:text-lg sm:leading-8">
-          {SITE_CONFIG.name} is an adults-only educational publication about
-          relationships, communication, consent, and sexual wellbeing. We want
-          helpful information to feel clear, respectful, and easier to explore.
+          {SITE_CONFIG.name} is an adults-only guide to the conversations
+          people often put off: boundaries, health questions, conflict, and
+          what feeling close can mean to different people. We write for curious
+          adults, not for an imaginary “perfect” relationship.
         </p>
       </header>
 
@@ -61,6 +62,33 @@ export default function AboutPage() {
           </section>
         ))}
       </div>
+
+      <section className="mt-14 max-w-3xl">
+        <p className="eyebrow">How we work</p>
+        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#302526] sm:text-3xl dark:text-white">
+          Useful context, honest limits.
+        </h2>
+        <div className="mt-5 space-y-4 text-sm leading-7 text-muted sm:text-base">
+          <p>
+            {SITE_CONFIG.name} is a starting point for learning, not a substitute for
+            medical care or counseling. When a question depends on someone&apos;s
+            health or circumstances, we say so and point readers toward
+            qualified help.
+          </p>
+          <p>
+            Health-related guides link to resources such as the U.S. Centers
+            for Disease Control and Prevention and RAINN. Those organizations
+            provide the underlying information; follow their
+            links for details and check that guidance applies where you live.
+          </p>
+          <p>
+            Found a factual error or a link that no longer works?{" "}
+            <a href="/contact/" className="font-semibold text-[#9c4f60] hover:underline">
+              Tell us what needs correcting.
+            </a>
+          </p>
+        </div>
+      </section>
 
       <aside className="mt-8 rounded-3xl bg-[#302526] p-6 text-white sm:p-8">
         <h2 className="text-xl font-semibold">A note on health information</h2>

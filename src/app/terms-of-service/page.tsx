@@ -45,7 +45,7 @@ export default function TermsPage() {
         <h2 className="policy-heading">Third-party services and availability</h2>
         <p>
           The site may link to or use third-party services, including hosting,
-          analytics, and future advertising providers. Those services have
+          analytics, and current advertising providers. Those services have
           separate terms and privacy practices. Content and availability are
           provided on an &ldquo;as available&rdquo; basis, without a guarantee
           that every page or service will always be uninterrupted or error-free.
