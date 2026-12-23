@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
   },
@@ -59,21 +59,12 @@ export default function RootLayout({
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script
-          data-cfasync="false"
-          src="https://abscloud.org/1/662759b8963595ecdc42e7e01a6067ee"
-        />
       </head>
-      <body className="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
+      <body className="min-h-screen flex flex-col font-sans antialiased selection:bg-[#9c4f60] selection:text-white">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
         <Analytics />
-
-        <script
-          data-cfasync="false"
-          src="https://bauval.org/14/69cd3d3ebfa3c631c30f6ad639b79c51"
-        />
       </body>
     </html>
   );

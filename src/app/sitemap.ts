@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE_CONFIG, TOOLS } from "@/lib/site-config";
+import { SITE_CONFIG } from "@/lib/site-config";
+import { WELLNESS_ARTICLES } from "@/lib/wellness-content";
 
 export const dynamic = "force-static";
 
@@ -20,12 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "/" ? 1.0 : 0.5,
   }));
 
-  const toolRoutes = TOOLS.map((tool) => ({
-    url: `${baseUrl}${tool.href}`,
+  const guideRoutes = WELLNESS_ARTICLES.map((article) => ({
+    url: `${baseUrl}/guides/${article.slug}/`,
     lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: 0.9,
+    changeFrequency: "monthly" as const,
+    priority: article.featured ? 0.9 : 0.7,
   }));
 
-  return [...staticRoutes, ...toolRoutes];
+  return [...staticRoutes, ...guideRoutes];
 }

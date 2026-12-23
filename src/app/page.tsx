@@ -1,59 +1,125 @@
 import type { Metadata } from "next";
-import { ShieldCheck, Zap, Lock } from "lucide-react";
+import { ArrowDown, ArrowUpRight, HeartHandshake, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
+import { WellnessLibrary } from "@/components/WellnessLibrary";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { HomeToolsGrid } from "@/components/HomeToolsGrid";
-import { AdSlot } from "@/components/AdSlot";
+import { WELLNESS_ARTICLES } from "@/lib/wellness-content";
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.name} — Free Online Image & Creator Utilities`,
+  title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
   description: SITE_CONFIG.description,
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
+  const featured = WELLNESS_ARTICLES.find((article) => article.featured);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
-      {/* Top Banner Ad */}
-      <AdSlot id="home-top-banner" format="top-banner" />
+    <div>
+      <section className="relative overflow-hidden bg-[#f5eae4] dark:bg-[#211b1d]">
+        <div aria-hidden="true" className="hero-orb hero-orb-one" />
+        <div aria-hidden="true" className="hero-orb hero-orb-two" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-28">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#d9c1bb] bg-white/70 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8c4959] dark:border-white/15 dark:bg-white/5 dark:text-[#f1c3c4]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#9c4f60]" />
+              A little more open. A lot more human.
+            </div>
+            <h1 className="mt-6 max-w-xl text-5xl font-semibold leading-[1.04] tracking-[-0.055em] text-[#302526] sm:text-6xl lg:text-7xl dark:text-white">
+              Wellness is a conversation.
+            </h1>
+            <p className="mt-6 max-w-lg text-base leading-7 text-[#76696a] sm:text-lg sm:leading-8 dark:text-slate-300">
+              A thoughtful, adults-only guide to relationships, consent, and
+              sexual wellbeing. Clear answers, kinder conversations, no shame.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/#guides"
+                className="inline-flex items-center gap-2 rounded-full bg-[#9c4f60] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#824050]"
+              >
+                Explore the guides
+                <ArrowDown className="h-4 w-4" />
+              </Link>
+              <span className="inline-flex items-center gap-2 px-2 py-3 text-xs font-semibold text-[#76696a] dark:text-slate-300">
+                <HeartHandshake className="h-4 w-4 text-[#9c4f60]" />
+                For adults 18+
+              </span>
+            </div>
+          </div>
 
-      {/* Hero Section */}
-      <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-indigo-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/30 p-6 sm:p-10 text-center shadow-sm">
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100/80 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 px-3.5 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 mb-4">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          <span>100% Free &middot; No Sign-Up &middot; Zero Server Uploads</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-3xl mx-auto">
-          100% Free, Private, Browser-Based Online Tools
-        </h1>
-        <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-          Your files never leave your device. Convert, compress, resize images,
-          extract YouTube thumbnails, generate QR codes, and style text
-          instantly inside your browser.
-        </p>
-
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
-          <span className="inline-flex items-center gap-1.5">
-            <Lock className="h-4 w-4 text-indigo-500" />
-            HTML5 Canvas &amp; Local Processing
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Zap className="h-4 w-4 text-amber-500" />
-            Instant Results &amp; Batch ZIP
-          </span>
+          <div className="relative mx-auto w-full max-w-[500px]">
+            <div className="editorial-art">
+              <div className="editorial-art-ring" />
+              <div className="editorial-art-shape editorial-art-shape-one" />
+              <div className="editorial-art-shape editorial-art-shape-two" />
+              <div className="editorial-art-center">
+                <Sparkles className="h-6 w-6" />
+                <span>Care<br />starts here</span>
+              </div>
+              <span className="editorial-art-caption">Listen · Learn · Connect</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <AdSlot id="home-mobile-banner" format="mobile-banner" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="py-8 sm:py-10">
+          <AdPlaceholder placement="home-top" />
+        </div>
 
-      {/* Searchable Tools Grid */}
-      <HomeToolsGrid />
+        {featured && (
+          <section className="grid overflow-hidden rounded-[2rem] border border-[#eadfd9] bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 md:grid-cols-[0.9fr_1.1fr]">
+            <div className="feature-art">
+              <span className="rounded-full border border-white/40 bg-white/20 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur">
+                Editor&apos;s pick
+              </span>
+              <span className="feature-art-word">care</span>
+            </div>
+            <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
+              <p className="eyebrow">{featured.category} <span>·</span> {featured.readTime}</p>
+              <h2 className="mt-4 max-w-lg text-3xl font-semibold leading-tight tracking-tight text-[#302526] sm:text-4xl dark:text-white">
+                {featured.title}
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-muted sm:text-base sm:leading-7">
+                {featured.excerpt}
+              </p>
+              <Link
+                href={`/guides/${featured.slug}/`}
+                className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-bold text-[#9c4f60] hover:underline"
+              >
+                Read the guide
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </section>
+        )}
 
-      <AdSlot id="home-wide-banner" format="wide-banner" />
+        <WellnessLibrary />
 
-      {/* Native Ad Slot */}
-      <AdSlot id="home-action-native" format="action-native" />
+        <section className="mb-16 grid gap-8 rounded-[2rem] bg-[#302526] p-7 text-white sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#e9b9b9]">
+              A note on care
+            </p>
+            <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
+              Good information should feel safe to explore.
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">
+              Our articles are for general education, not diagnosis or
+              treatment. For personal health advice, reach out to a qualified
+              healthcare professional.
+            </p>
+          </div>
+          <Link
+            href="/about/"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold transition hover:bg-white/10"
+          >
+            About Lustre
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </section>
+      </div>
     </div>
   );
 }

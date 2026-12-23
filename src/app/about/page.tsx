@@ -1,51 +1,75 @@
 import type { Metadata } from "next";
-import { SITE_CONFIG, TOOLS } from "@/lib/site-config";
+import { HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: `Learn about ${SITE_CONFIG.name}, our 100% client-side privacy architecture, and our mission to provide fast, free creator utilities.`,
+  title: "About Lustre",
+  description:
+    "Learn about Lustre, an adults-only publication for thoughtful sexual wellness and relationship education.",
   alternates: { canonical: "/about/" },
 };
 
+const principles = [
+  {
+    icon: HeartHandshake,
+    title: "Respect comes first",
+    description:
+      "We approach adult wellbeing with care, respect for personal boundaries, and room for different experiences.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Privacy matters",
+    description:
+      "We aim to be clear about the information this site uses and how third-party services may work.",
+  },
+  {
+    icon: Sparkles,
+    title: "Useful, not judgmental",
+    description:
+      "Our guides are designed to make it easier to learn, ask questions, and find qualified help when needed.",
+  },
+];
+
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-5">
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
-          About {SITE_CONFIG.name}
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+      <header className="max-w-3xl">
+        <p className="eyebrow">A note about us</p>
+        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.045em] text-[#302526] sm:text-6xl dark:text-white">
+          Adult wellbeing deserves a kinder conversation.
         </h1>
-        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-          {SITE_CONFIG.name} was built with a simple goal: give designers,
-          developers, students, and content creators fast, reliable everyday
-          utilities without forced sign-ups, watermarks, or privacy compromises.
+        <p className="mt-6 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+          {SITE_CONFIG.name} is an adults-only educational publication about
+          relationships, communication, consent, and sexual wellbeing. We want
+          helpful information to feel clear, respectful, and easier to explore.
         </p>
-        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-          Unlike traditional online converters that upload your images to remote
-          servers, every tool on {SITE_CONFIG.name} runs 100% locally inside
-          your web browser using modern HTML5 Canvas, FileReader, and Blob APIs.
-          Your files never leave your device.
-        </p>
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white pt-2">
-          Our Core Tools
-        </h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-          {TOOLS.map((tool) => (
-            <li key={tool.slug}>
-              <a
-                href={tool.href}
-                className="block rounded-xl border border-slate-200 dark:border-slate-800 p-3 hover:border-indigo-500 transition-colors"
-              >
-                <span className="font-bold text-slate-900 dark:text-white block">
-                  {tool.title}
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
-                  {tool.description}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+      </header>
+
+      <div className="mt-12 grid gap-4 md:grid-cols-3">
+        {principles.map(({ icon: Icon, title, description }) => (
+          <section
+            key={title}
+            className="rounded-3xl border border-[#eadfd9] bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+          >
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#f5e8e2] text-[#9c4f60] dark:bg-slate-800">
+              <Icon className="h-5 w-5" />
+            </span>
+            <h2 className="mt-5 text-lg font-semibold text-[#302526] dark:text-white">
+              {title}
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+          </section>
+        ))}
       </div>
+
+      <aside className="mt-8 rounded-3xl bg-[#302526] p-6 text-white sm:p-8">
+        <h2 className="text-xl font-semibold">A note on health information</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-white/75">
+          Lustre offers general educational content, not medical diagnosis,
+          treatment, or therapy. Individual health questions are best discussed
+          with a licensed healthcare professional or a recognized local clinic.
+        </p>
+      </aside>
     </div>
   );
 }

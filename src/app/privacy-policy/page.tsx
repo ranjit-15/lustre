@@ -3,69 +3,65 @@ import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy Policy for ${SITE_CONFIG.name}. Learn how our client-side architecture protects your files and how advertising cookies work.`,
+  description: `How ${SITE_CONFIG.name} handles site preferences, analytics, and advertising placeholders.`,
   alternates: { canonical: "/privacy-policy/" },
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
-          Privacy Policy
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <article className="rounded-[2rem] border border-[#eadfd9] bg-white p-6 text-sm leading-7 text-[#665758] sm:p-10 sm:text-base dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <p className="eyebrow">Your information</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#302526] dark:text-white">
+          Privacy policy
         </h1>
-        <p className="text-xs text-slate-400">
-          Last updated: December 2026
+        <p className="mt-3 text-xs text-muted">Last updated: December 2026</p>
+        <p className="mt-6">
+          This policy describes how {SITE_CONFIG.name} handles information when
+          you visit this website. It should be reviewed and updated to reflect
+          the actual hosting, analytics, and advertising services used before
+          launch.
         </p>
 
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white pt-2">
-          1. Zero File Uploads (Client-Side Processing)
-        </h2>
+        <h2 className="policy-heading">Information you provide</h2>
         <p>
-          {SITE_CONFIG.name} processes all images, text, and QR codes strictly
-          inside your local web browser. We do not upload, store, view, or share
-          any files you select or drop into our tools.
+          This site currently publishes educational articles and does not
+          require an account. If you contact us by email, your email provider
+          and our configured email service will process the information in your
+          message. Avoid sending sensitive medical or personal details.
         </p>
 
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white pt-2">
-          2. Local Storage &amp; Preferences
-        </h2>
+        <h2 className="policy-heading">Preferences and analytics</h2>
         <p>
-          We use your browser&apos;s <code>localStorage</code> solely to remember
-          your dark/light theme preference. No personal identifying information
-          is collected by our application code.
+          The site may store your display theme preference in your browser&apos;s
+          local storage. Vercel Web Analytics is included for aggregate site
+          usage measurement; consult Vercel&apos;s current privacy documentation
+          for details about its processing.
         </p>
 
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white pt-2">
-          3. Third-Party Advertising (Adsterra)
-        </h2>
+        <h2 className="policy-heading">Advertising</h2>
         <p>
-          To keep all tools 100% free, we partner with third-party advertising
-          networks such as Adsterra. These partners may use cookies or anonymous
-          identifiers to serve relevant advertisements and measure ad
-          performance. You can manage or disable cookies through your browser
-          settings at any time.
+          The visible advertising areas on this version are placeholders and do
+          not themselves load advertising scripts. If an advertising partner is
+          added, its scripts may use cookies or similar technologies and may
+          collect information under that partner&apos;s policy. This policy,
+          consent controls, and disclosures should be updated to identify the
+          actual provider and applicable choices before those ads are enabled.
         </p>
 
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white pt-2">
-          4. Website Analytics (Vercel)
-        </h2>
+        <h2 className="policy-heading">Age affirmation</h2>
         <p>
-          We use Vercel Web Analytics to understand aggregate page visits and
-          site usage. Analytics requests are handled by Vercel as our hosting
-          provider. We do not use this tool to collect the contents of text or
-          files entered into the browser-based utilities.
+          Lustre is intended for adults. This website does not currently
+          provide age verification. Follow the age requirements that apply
+          where you live.
         </p>
 
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white pt-2">
-          5. Contact
-        </h2>
+        <h2 className="policy-heading">Contact</h2>
         <p>
-          If you have any questions about this Privacy Policy, please contact us
-          at{" "}
+          Privacy questions can be sent to{" "}
           <a
             href={`mailto:${SITE_CONFIG.email}`}
-            className="text-indigo-600 dark:text-indigo-400 hover:underline"
+            className="font-semibold text-[#9c4f60] hover:underline"
           >
             {SITE_CONFIG.email}
           </a>

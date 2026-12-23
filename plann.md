@@ -1,4 +1,4 @@
-Build a complete, high-performance, multi-page "Free Online Image & Creator Utilities" web application optimized for static hosting (Cloudflare Pages) and ad monetization (Adsterra).
+Build a complete, high-performance, multi-page "Free Online Image & Creator Utilities" web application optimized for static hosting (Cloudflare Pages).
 
 ### 1. Tech Stack & Architecture
 - **Framework:** Next.js (App Router) configured with `output: 'export'` for 100% static HTML/CSS/JS generation, OR Astro with Tailwind CSS (choose whichever gives the fastest static build and cleanest SEO metadata).
@@ -28,19 +28,14 @@ Create a shared responsive layout with a clean Navbar (linking to all tools + "A
 7. **`/fancy-text-generator` (Stylish Font & Invisible Text Generator):**
    - Live text input that converts plain text into 15+ Unicode social media styles (bold, italic, monospace, bubble, gothic, strikethrough) plus a 1-click "Copy Invisible Character" button, each with instant copy-to-clipboard feedback.
 
-### 3. Adsterra Monetization & UX Layout Rules
-Every single tool page MUST follow this exact conversion-optimized structure:
+### 3. Tool Page UX Layout Rules
+Every single tool page follows this structure:
 - **Above the Fold:** Tool title, 1-line description, and the interactive tool workspace immediately visible without scrolling.
 - **Two-Step Engagement Flow:** Require a clear primary action button (e.g., "Convert Images", "Compress Now", "Get Thumbnails") followed by a clearly styled "Download" button so users have natural interaction points.
-- **Dedicated Adsterra Placeholder Containers:** Create a reusable `<AdSlot id="..." format="..." />` component with clean `min-height` reservations (to prevent Cumulative Layout Shift) and clear HTML comments showing where to paste Adsterra scripts:
-  - Slot 1 (`top-banner`): 728x90 desktop / 320x50 mobile banner above the tool box.
-  - Slot 2 (`action-native`): Native banner container placed directly beneath the primary Convert/Download output area.
-  - Slot 3 (`sidebar-box`): 300x250 sticky rectangle on desktop viewports.
-  - Global script placeholder in the root layout head/body for Adsterra **Social Bar** and **Popunder** scripts.
 - **SEO Content & FAQ Section (Below the Tool):** Each tool page must include 300+ words of unique, helpful "How to Use" steps, key benefits, privacy guarantee, and an interactive 3-question FAQ accordion with valid JSON-LD `FAQPage` and `WebApplication` schema markup.
 
 ### 4. SEO, Performance & Deliverables
 - Generate dynamic `<title>`, `<meta name="description">`, OpenGraph tags, and canonical URLs for every route.
 - Auto-generate `sitemap.xml` and `robots.txt` on build.
 - Ensure 95+ Lighthouse Performance and SEO scores.
-- After generating the codebase, run the local dev server/build check to verify zero TypeScript or build errors, and provide a brief summary of where to paste the Adsterra ad codes before deploying to Cloudflare Pages.
+- After generating the codebase, run the local dev server/build check to verify zero TypeScript or build errors before deploying to Cloudflare Pages.

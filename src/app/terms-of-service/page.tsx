@@ -2,49 +2,65 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: `Terms of Service for using ${SITE_CONFIG.name} free online image and creator utilities.`,
+  title: "Terms of Use",
+  description: `Terms for using ${SITE_CONFIG.name}, an adults-only educational publication.`,
   alternates: { canonical: "/terms-of-service/" },
 };
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
-          Terms of Service
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <article className="rounded-[2rem] border border-[#eadfd9] bg-white p-6 text-sm leading-7 text-[#665758] sm:p-10 sm:text-base dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <p className="eyebrow">The important details</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#302526] dark:text-white">
+          Terms of use
         </h1>
-        <p className="text-xs text-slate-400">
-          Last updated: December 2026
+        <p className="mt-3 text-xs text-muted">Last updated: December 2026</p>
+
+        <h2 className="policy-heading">Adults-only access</h2>
+        <p>
+          This publication is intended for adults aged 18 and over. Do not use
+          it if you are under 18 or below the age required to access this type
+          of content where you live. This website does not currently provide
+          age or identity verification.
         </p>
 
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white pt-2">
-          1. Acceptance of Terms
-        </h2>
+        <h2 className="policy-heading">Educational information</h2>
         <p>
-          By accessing and using {SITE_CONFIG.name}, you agree to comply with
-          these Terms of Service and all applicable local and international
-          laws.
+          Articles are provided for general educational and informational
+          purposes. They are not medical, mental-health, legal, or relationship
+          advice, and do not replace assessment or care from a qualified
+          professional. Seek qualified help for advice specific to your
+          circumstances.
         </p>
 
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white pt-2">
-          2. Permitted Use &amp; Intellectual Property
-        </h2>
+        <h2 className="policy-heading">Respectful use</h2>
         <p>
-          All utilities are provided free of charge for personal and commercial
-          workflows. You retain full ownership of any files you process locally.
-          When using the YouTube Thumbnail Extractor, you are responsible for
-          respecting the copyright of the original content creators.
+          Do not use this site in a way that is unlawful, interferes with its
+          operation, or violates another person&apos;s rights. You are responsible
+          for deciding whether the content is appropriate for you and for
+          following applicable laws.
         </p>
 
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white pt-2">
-          3. Disclaimer of Warranties
-        </h2>
+        <h2 className="policy-heading">Third-party services and availability</h2>
         <p>
-          {SITE_CONFIG.name} is provided &ldquo;as is&rdquo; without warranties
-          of any kind. While we strive for 100% accuracy and uptime, we are not
-          liable for any data loss or damages resulting from the use of our
-          browser-based tools.
+          The site may link to or use third-party services, including hosting,
+          analytics, and future advertising providers. Those services have
+          separate terms and privacy practices. Content and availability are
+          provided on an &ldquo;as available&rdquo; basis, without a guarantee
+          that every page or service will always be uninterrupted or error-free.
+        </p>
+
+        <h2 className="policy-heading">Contact</h2>
+        <p>
+          Questions about these terms can be sent to{" "}
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            className="font-semibold text-[#9c4f60] hover:underline"
+          >
+            {SITE_CONFIG.email}
+          </a>
+          .
         </p>
       </article>
     </div>

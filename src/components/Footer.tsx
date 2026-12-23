@@ -1,99 +1,59 @@
-import React from "react";
-import { ShieldCheck, Zap } from "lucide-react";
-import { SITE_CONFIG, TOOLS } from "@/lib/site-config";
+import Link from "next/link";
+import { Heart } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-16">
+    <footer className="mt-16 border-t border-[#eadfd9] bg-[#f5eae4] dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
-          <div className="md:col-span-2 space-y-3">
-            <a
+        <div className="grid gap-10 md:grid-cols-[1.4fr_0.7fr_0.7fr]">
+          <div className="max-w-md">
+            <Link
               href="/"
-              className="inline-flex items-center gap-2 font-bold text-lg text-slate-900 dark:text-white"
+              className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#302526] dark:text-white"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
-                <Zap className="h-4 w-4" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#9c4f60] text-white">
+                <Heart className="h-4 w-4 fill-current" />
               </span>
-              <span>{SITE_CONFIG.name}</span>
-            </a>
-            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
-              Fast, free, privacy-first image and creator utilities. Every
-              conversion, compression, and generation runs 100% inside your
-              browser — your files never leave your device.
+              {SITE_CONFIG.name}
+            </Link>
+            <p className="mt-4 text-sm leading-6 text-[#76696a] dark:text-slate-400">
+              A calm, inclusive resource for adults exploring communication,
+              relationships, consent, and sexual wellbeing.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Zero Server Uploads &middot; 100% Client-Side</span>
-            </div>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#9c4f60]">
+              Educational · Adults only · 18+
+            </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">
-              Free Tools
-            </h3>
-            <ul className="space-y-2 text-sm">
-              {TOOLS.map((tool) => (
-                <li key={tool.slug}>
-                  <a
-                    href={tool.href}
-                    className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                  >
-                    {tool.shortTitle}
-                  </a>
-                </li>
-              ))}
+            <h2 className="text-sm font-bold text-[#302526] dark:text-white">
+              Explore
+            </h2>
+            <ul className="mt-4 space-y-3 text-sm text-[#76696a] dark:text-slate-400">
+              <li><Link href="/#guides" className="hover:text-[#9c4f60]">All guides</Link></li>
+              <li><Link href="/#topics" className="hover:text-[#9c4f60]">Topics</Link></li>
+              <li><Link href="/about/" className="hover:text-[#9c4f60]">About Lustre</Link></li>
+              <li><Link href="/contact/" className="hover:text-[#9c4f60]">Contact</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">
-              Company & Legal
-            </h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a
-                  href="/about/"
-                  className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                >
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/contact/"
-                  className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                >
-                  Contact
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/privacy-policy/"
-                  className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                >
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/terms-of-service/"
-                  className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                >
-                  Terms of Service
-                </a>
-              </li>
+            <h2 className="text-sm font-bold text-[#302526] dark:text-white">
+              Information
+            </h2>
+            <ul className="mt-4 space-y-3 text-sm text-[#76696a] dark:text-slate-400">
+              <li><Link href="/privacy-policy/" className="hover:text-[#9c4f60]">Privacy policy</Link></li>
+              <li><Link href="/terms-of-service/" className="hover:text-[#9c4f60]">Terms of use</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-200 dark:border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>
-            &copy; {year} {SITE_CONFIG.name}. All rights reserved.
-          </p>
-          <p>Optimized for fast, private, client-side processing.</p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-[#dfd0cb] pt-6 text-xs leading-5 text-[#827574] sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-500">
+          <p>© {year} {SITE_CONFIG.name}. All rights reserved.</p>
+          <p>Wellness articles are educational and are not a substitute for professional care.</p>
         </div>
       </div>
     </footer>
